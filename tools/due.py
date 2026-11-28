@@ -3,12 +3,8 @@
 import argparse
 import re
 from datetime import date
-from pathlib import Path
 
-
-PROBLEMS = Path(__file__).resolve().parents[1] / "leetcode"
-PROBLEM_DIR = re.compile(r"([1-9][0-9]*)-([a-z0-9]+(?:-[a-z0-9]+)*)")
-REVIEW_LINE = re.compile(r"^次回レビュー:[ \t]*(.*)$", re.MULTILINE)
+from problems import PROBLEMS, PROBLEM_DIR, REVIEW_LINE, problem_url
 
 
 def parse_date(value: str) -> date:
@@ -44,7 +40,7 @@ def main() -> None:
         except (OSError, UnicodeError, ValueError) as error:
             parser.exit(1, f"{path}: {error}\n")
 
-        link = f"https://leetcode.com/problems/{slug}/"
+        link = problem_url(slug)
         if due is None:
             unscheduled.append((int(number), link))
         elif due <= today:
