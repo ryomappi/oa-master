@@ -4,7 +4,7 @@ import argparse
 import re
 from datetime import date
 
-from problems import PROBLEMS, PROBLEM_DIR, REVIEW_LINE, problem_url
+from problems import ATTEMPT_DATE, PROBLEMS, PROBLEM_DIR, REVIEW_LINE, problem_url
 
 
 def parse_date(value: str) -> date:
@@ -32,7 +32,10 @@ def main() -> None:
         number, slug = problem.groups()
 
         try:
-            values = REVIEW_LINE.findall(note.read_text(encoding="utf-8"))
+            text = note.read_text(encoding="utf-8")
+            if ATTEMPT_DATE in (line.rstrip() for line in text.splitlines()):
+                continue
+            values = REVIEW_LINE.findall(text)
             if len(values) != 1:
                 raise ValueError("「次回レビュー:」を 1 行だけ置いてください。")
             value = values[0].strip()
