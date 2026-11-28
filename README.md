@@ -2,17 +2,23 @@
 
 LeetCode の自分の解答を残し、数日後に解き直すための OA 対策リポジトリ。練習コードは C++23 を前提とする。
 
-## 1 問解いたら、コードと考え方を残す
+## 問題ごとのフォルダで解いて記録する
 
-Codex に問題の番号とリンク、C++ ファイルのパス（またはコードそのもの）を渡し、「自力で解いた。記録してコミットして」と頼む。詰まった点があれば一言添える。解答とノートは [`leetcode/`](leetcode/README.md) にまとまる。
-
-ターミナルからも 1 コマンドで登録できる（Python 3.10 以上）。
+問題を選んだら、番号と URL の末尾を渡して作業フォルダを作る（Python 3.10 以上）。公開問題 URL も使える。
 
 ```sh
-python3 tools/record.py 1 two-sum scratch/solution.cpp --result solo --commit
+python3 tools/record.py 1 two-sum
 ```
 
-`two-sum` は公開問題 URL でも指定できる。`--result` は `solo`（自力）、`hint`（ヒントあり）、`editorial`（解説を見た）、`unfinished`（未完）から選ぶ。省略すると次回日は空欄になる。`--commit` を省略するとファイルの保存まで行う。
+`leetcode/1-two-sum/solution.cpp` に解答を書き、同じフォルダの `notes.md` の「初回の試行」に自分でメモを 1 行以上書く。すでに解答ファイルがあるときは、作成時に第 3 引数で渡して取り込める。
+
+書き終えたら、その問題の解答とノートをコミットする。
+
+```sh
+python3 tools/record.py 1 two-sum --result solo --commit
+```
+
+空の解答やメモはコミット時にエラーになる。`--result` は `solo`（自力）、`hint`（ヒントあり）、`editorial`（解説を見た）、`unfinished`（未完）から選ぶ。指定すると、空欄の結果と次回レビュー日が入る。
 
 ## Codex と解き直す
 
@@ -20,6 +26,7 @@ python3 tools/record.py 1 two-sum scratch/solution.cpp --result solo --commit
 
 | 場面 | 頼み方 |
 | --- | --- |
+| 問題を始める | 「LeetCode #1 Two Sum の作業フォルダを作って。メモは自分で書く」 |
 | 初見で詰まった | 「ここまで試した。解法名やコードを出さず、次に考えるヒントを一つください」 |
 | 解答を書けた | 「この解答をレビューして。気になる点があれば、最小の反例と期待値を教えて」 |
 | 復習したい | 「今日の復習から 1 問出して。私が解き直すまで過去の解答を伏せて」 |
